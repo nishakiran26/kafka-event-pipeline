@@ -1,0 +1,23 @@
+CREATE DATABASE appdb;
+GO
+
+USE appdb;
+GO
+
+CREATE TABLE Users (
+  UserId VARCHAR(50) PRIMARY KEY,
+  Name VARCHAR(100),
+  Email VARCHAR(100)
+);
+
+CREATE TABLE Orders (
+  OrderId VARCHAR(50) PRIMARY KEY,
+  UserId VARCHAR(50),
+  Amount DECIMAL(10,2),
+  CreatedAt DATETIME DEFAULT GETDATE()
+);
+
+CREATE TABLE Payments (
+  OrderId VARCHAR(50) PRIMARY KEY,
+  Status VARCHAR(20)
+);
